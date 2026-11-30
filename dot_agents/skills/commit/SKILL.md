@@ -1,6 +1,6 @@
 ---
 name: commit
-description: "Create git commits that strictly follow Conventional Commits 1.0.0, always using `git commit -s` (Signed-off-by). Before committing, guard the branch: if the current branch is not a feature branch, ask the user for a branch name and create it from main/master."
+description: "Create git commits that strictly follow Conventional Commits 1.0.0, always using `git commit -s` (Signed-off-by). Before committing, guard the branch: if the current branch is not a feature branch, ask the user for a branch name and create it from main/master. After committing, push the feature branch to origin."
 ---
 
 # Commit
@@ -15,7 +15,7 @@ The words MUST, MUST NOT, REQUIRED, SHALL, SHOULD, SHOULD NOT, RECOMMENDED, MAY,
 2. **Always use `-s`.** Every commit this skill creates MUST run as `git commit -s` (or `git commit -s -F -` / `git commit -s --amend`), which adds the `Signed-off-by` trailer. Never commit without it.
 3. **Message MUST be Conventional Commits 1.0.0.** Follow the format and the normative rules below exactly.
 4. **Never bypass hooks.** Do not use `--no-verify`, `--no-gpg-sign`, or any equivalent unless the user explicitly asks. If a hook fails, fix the cause.
-5. **Never push, tag, or amend published history** unless the user explicitly asks.
+5. **Push to origin after commit.** Every successful commit MUST be followed by a push of the current feature branch to `origin` (see [Pushing](#pushing)). Never force-push, and never tag or amend published history unless the user explicitly asks.
 
 ## Branch guard
 
@@ -165,9 +165,39 @@ Rules:
 - Do not amend unless the user explicitly asks. If amending, use `git commit -s --amend` and verify that exactly one `Signed-off-by` line remains.
 - Do not use `--allow-empty` unless explicitly asked.
 
+## Pushing
+
+After a successful commit, push the current feature branch to `origin`.
+
+1. Confirm the remote exists:
+
+```sh
+git remote get-url origin
+```
+
+If `origin` is missing, stop and ask the user. Do not invent or add a remote.
+
+2. Push the branch, setting upstream on the first push:
+
+```sh
+branch="$(git branch --show-current)"
+if git rev-parse --verify --quiet "@{upstream}" >/dev/null; then
+  git push
+else
+  git push -u origin "$branch"
+fi
+```
+
+3. Rules:
+   - Push only the current feature branch. Never `git push --all` or `git push --tags`.
+   - Never force-push (`--force` / `--force-with-lease`) unless the user explicitly asks.
+   - If the push is rejected (e.g. non-fast-forward), do not force. Stop, explain, and ask the user how to proceed — typically by integrating remote changes first.
+   - If authentication fails, stop and ask the user; do not retry with credentials embedded in commands.
+
 ## Verify before finishing
 
 ```sh
+git status -sb
 git status --short
 git log -1 --format=%B
 git show --stat --oneline HEAD
@@ -183,6 +213,7 @@ Checklist:
 - [ ] Footer tokens use `-` instead of spaces (except `BREAKING CHANGE`).
 - [ ] `Signed-off-by:` is present exactly once, added by `-s`.
 - [ ] No secrets, generated files, or unrelated changes are included.
+- [ ] The current feature branch was pushed to `origin`; upstream is set and no unpushed commits remain (`git status -sb` shows it is up to date with `origin/<branch>`).
 
 ## Examples
 
