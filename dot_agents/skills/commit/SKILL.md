@@ -1,6 +1,6 @@
 ---
-name: Commit
-description: Create git commits that strictly follow Conventional Commits 1.0.0, always using `git commit -s` (Signed-off-by). Before committing, guard the branch: if the current branch is not a feature branch, ask the user for a branch name and create it from main/master.
+name: commit
+description: "Create git commits that strictly follow Conventional Commits 1.0.0, always using `git commit -s` (Signed-off-by). Before committing, guard the branch: if the current branch is not a feature branch, ask the user for a branch name and create it from main/master."
 ---
 
 # Commit
