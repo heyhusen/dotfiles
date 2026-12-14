@@ -13,7 +13,7 @@ Host gitlab.com
     IdentityFile ~/.ssh/git
     IdentitiesOnly yes
 
-Host git.eigen.co.id
+Host git.eigen.internal
     User git
     Port 2222
     IdentityFile ~/.ssh/eigit
