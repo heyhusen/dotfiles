@@ -9,7 +9,7 @@
 {
   "code_lens": "on",
   "inlay_hints": {
-    "enabled": true,
+    "enabled": false,
   },
   "format_on_save": "on",
   "cli_default_open_behavior": "existing_window",
@@ -53,6 +53,7 @@
   "auto_install_extensions": {
     "tokyo-night": true,
     "catppuccin-icons": true,
+    "tsgo": true,
   },
   "autosave": "on_focus_change",
   "buffer_font_family": "JetBrainsMono Nerd Font",
@@ -82,6 +83,15 @@
         "!vtsls",
         "!typescript-language-server",
       ],
+    },
+  },
+  "lsp": {
+    "typescript-ls": {
+      "settings": {
+        "tsdk": {
+          "path": "node_modules/typescript/lib",
+        },
+      },
     },
   },
 }
