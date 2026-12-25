@@ -1,0 +1,35 @@
+[language-server.docker-ls]
+command = "docker-language-server"
+args = ["start", "--stdio"]
+
+[language-server.tsrs]
+command = "tsrs"
+args = ["--lsp", "--stdio"]
+
+[[language]]
+name = "dockerfile"
+language-servers = ["docker-ls"]
+
+[[language]]
+name = "typescript"
+language-servers = ["tsrs"]
+
+[[language]]
+name = "tsx"
+language-servers = ["tsrs"]
+
+[[language]]
+name = "jsx"
+language-servers = ["tsrs"]
+
+[[language]]
+name = "javascript"
+language-servers = ["tsrs"]
+
+[[language]]
+name = "gjs"
+language-servers = ["tsrs"]
+
+[[language]]
+name = "gts"
+language-servers = ["tsrs"]
